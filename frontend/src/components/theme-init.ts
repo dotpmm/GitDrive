@@ -1,0 +1,3 @@
+/** Inline script for <head> so the saved theme applies before first paint.
+ * Theme stays device-local until account preferences exist (guide.md §13.2). */
+export const THEME_INIT_SCRIPT = `(function(){try{var t=JSON.parse(localStorage.getItem("gitdrive-theme")||"{}");var p=t.palette||"graphite";if(["graphite","sky","dusk","moss","clay","bloom","cyan","teal","amber","ember","citrus"].indexOf(p)<0)p="graphite";var m=t.mode||"dark";if(m==="system")m="dark";if(["light","dark","beige","mud","amoled"].indexOf(m)<0)m="dark";var d=m==="dark"||m==="mud"||m==="amoled";var r=document.documentElement;r.dataset.palette=p;r.dataset.mode=m==="beige"||m==="mud"||m==="amoled"?m:"";r.classList.toggle("dark",d);}catch(e){}})();`;
